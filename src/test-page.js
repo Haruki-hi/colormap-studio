@@ -458,7 +458,14 @@ function updateColormapLabels(minVal, maxVal) {
   }
 }
 
+// The gallery and the detail view each have a Colormap selector: they always show the same colormap
+function syncColormapSelect(fromSel, toSel) {
+  const from = $(fromSel), to = $(toSel);
+  if (from && to) to.value = from.value;
+}
+
 function showGallery() {
+  syncColormapSelect('#testColormapSelect', '#galleryColormapSelect');
   $('#testGalleryView').style.display = ''; $('#testDetailView').style.display = 'none';
   renderGallery();
 }
@@ -468,6 +475,7 @@ function showDetail(id) {
   lastCTDatasetId = null; // force CT slider reset when opening a new dataset
   const ds = TEST_DATASETS.find(d => d.id === id);
   if(ds) $('#detailTitle').textContent = ds.label;
+  syncColormapSelect('#galleryColormapSelect', '#testColormapSelect');
   $('#testGalleryView').style.display = 'none'; $('#testDetailView').style.display = '';
   renderDetail();
 }

@@ -2,6 +2,11 @@
 
 All notable changes to Colormap Studio are documented here.
 
+## v1.5.1 — 2026-11-30
+
+### Fixed
+- Test tab: opening a dataset from the gallery showed it with "Current (from Generator)" instead of the colormap chosen in the gallery. The gallery and detail selectors now always show the same colormap (a change made in the detail view is kept when going back to the gallery)
+
 ## v1.5 — 2026-11-12
 
 ### Changed
